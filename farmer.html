@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgriVibe - Modern Agriculture Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            background: #0a0e27;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 500;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a472a 50%, #0a0e27 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 40px 40px;
+        }
+
+        .hero-blur {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            top: -200px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .hero-blur-2 {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(129, 199, 132, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            text-align: center;
+            animation: slideUp 1s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 5em;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 50%, #4CAF50 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -2px;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 16px 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(76, 175, 80, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #81C784;
+            border: 2px solid #4CAF50;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(76, 175, 80, 0.1);
+            border-color: #81C784;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #0f1a2e 100%);
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 3.5em;
+            text-align: center;
+            margin-bottom: 80px;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.05) 100%);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            padding: 40px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .feature-card:hover {
+            transform: translateY(-15px);
+            border-color: #4CAF50;
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.2);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(129, 199, 132, 0.1) 100%);
+        }
+
+        .feature-icon {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            color: #81C784;
+        }
+
+        .feature-desc {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #1a472a 0%, #0a0e27 100%);
+            padding: 80px 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            animation: scaleUp 0.6s ease-out;
+        }
+
+        @keyframes scaleUp {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Additional Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(76, 175, 80, 0.3), inset 0 0 5px rgba(76, 175, 80, 0.1);
+            }
+            50% {
+                box-shadow: 0 0 20px rgba(76, 175, 80, 0.6), inset 0 0 10px rgba(76, 175, 80, 0.3);
+            }
+        }
+
+        @keyframes rotate360 {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .stat-number {
+            font-size: 4em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.2em;
+            opacity: 0.8;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0f1a2e 0%, #0a0e27 100%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-box {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.08) 0%, rgba(129, 199, 132, 0.02) 100%);
+            border-left: 4px solid #4CAF50;
+            padding: 35px;
+            border-radius: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-box:hover {
+            border-left-color: #81C784;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.12) 0%, rgba(129, 199, 132, 0.05) 100%);
+            transform: translateX(10px);
+        }
+
+        .service-icon {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+        }
+
+        .service-title {
+            font-size: 1.4em;
+            margin-bottom: 12px;
+            color: #81C784;
+        }
+
+        .service-desc {
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* Products Section */
+        .products {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a35 100%);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.05) 100%);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            border-color: #4CAF50;
+            box-shadow: 0 25px 60px rgba(76, 175, 80, 0.25);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(129, 199, 132, 0.1) 100%);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image.has-img {
+            background-color: #4CAF50;
+            font-size: 0;
+        }
+
+        .product-image:not(.has-img) {
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+        }
+
+        .product-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.2), transparent);
+        }
+
+        .product-content {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: rgba(76, 175, 80, 0.2);
+            color: #81C784;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            margin-bottom: 12px;
+            width: fit-content;
+            font-weight: 600;
+        }
+
+        .product-name {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: #81C784;
+            font-weight: 700;
+        }
+
+        .product-description {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .product-features {
+            text-align: left;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+        }
+
+        .product-feature {
+            opacity: 0.7;
+            margin-bottom: 6px;
+            padding-left: 18px;
+            position: relative;
+        }
+
+        .product-feature::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #4CAF50;
+            font-weight: bold;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .product-price {
+            font-size: 1.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .product-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .product-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.4);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #1a472a 0%, #0f2818 100%);
+            text-align: center;
+            border-top: 2px solid rgba(76, 175, 80, 0.3);
+        }
+
+        .cta-title {
+            font-size: 3em;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #4CAF50 0%, #81C784 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .cta-description {
+            font-size: 1.3em;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.7;
+        }
+
+        /* Farmers & Success Stories Section */
+        .farmers-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0f1a2e 0%, #0a0e27 100%);
+        }
+
+        .farmers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .farmer-card {
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.1) 0%, rgba(129, 199, 132, 0.05) 100%);
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .farmer-card:hover {
+            transform: translateY(-15px);
+            border-color: #4CAF50;
+            box-shadow: 0 25px 60px rgba(76, 175, 80, 0.25);
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(129, 199, 132, 0.1) 100%);
+        }
+
+        .farmer-image {
+            width: 100%;
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .farmer-image::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 39, 0.4) 100%);
+        }
+
+        .farmer-info {
+            padding: 30px;
+        }
+
+        .farmer-name {
+            font-size: 1.5em;
+            color: #81C784;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .farmer-location {
+            color: #4CAF50;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .farmer-story {
+            opacity: 0.8;
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 0.95em;
+        }
+
+        .farmer-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(76, 175, 80, 0.2);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #81C784;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            opacity: 0.7;
+            margin-top: 5px;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 40px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1a35 100%);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(76, 175, 80, 0.3);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(76, 175, 80, 0.3);
+            border-color: #4CAF50;
+        }
+
+        .gallery-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.3), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(10, 14, 39, 0.8) 100%);
+            padding: 20px;
+            color: white;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover .gallery-label {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0803;
+            padding: 50px 40px;
+            text-align: center;
+            border-top: 1px solid rgba(76, 175, 80, 0.2);
+            opacity: 0.8;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(76, 175, 80, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: #81C784;
+            transition: all 0.3s;
+        }
+
+        .social-icon:hover {
+            background: #4CAF50;
+            transform: translateY(-3px);
+        }
+
+        /* Particles background effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, rgba(76, 175, 80, 0.3), transparent);
+            border-radius: 50%;
+            animation: driftParticle 20s infinite;
+        }
+
+        @keyframes driftParticle {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3em;
+            }
+
+            .section-title {
+                font-size: 2.2em;
+            }
+
+            nav ul {
+                gap: 20px;
+                font-size: 0.9em;
+            }
+
+            .hero {
+                padding: 100px 20px 40px;
+            }
+
+            .features, .services, .cta-section, .products {
+                padding: 60px 20px;
+            }
+
+            .subtitle {
+                font-size: 1.2em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">🌾 AgriVibe</div>
+        <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#products">Products</a></li>
+            <li><a href="#equipment">Equipment</a></li>
+            <li><a href="#farmers">Farmers</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#cta">Get Started</a></li>
+        </ul>
+    </nav>
+
+    <div class="particles" id="particles"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-blur"></div>
+        <div class="hero-blur-2"></div>
+        
+        <div class="hero-content">
+            <h1>Modern Agriculture Starts Here</h1>
+            <p class="subtitle">Connect with sustainable farming, real-time insights, and smart solutions. Grow smarter, not harder.</p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="alert('Welcome to AgriVibe! Start your journey.')">Start Your Journey 🚀</button>
+                <button class="btn btn-secondary" onclick="alert('Learn more about our solutions')">Explore More</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">Why Choose AgriVibe?</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3 class="feature-title">Smart Farming</h3>
+                <p class="feature-desc">AI-powered recommendations for crop management, pest control, and optimal harvesting times.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Real-Time Analytics</h3>
+                <p class="feature-desc">Track soil health, weather patterns, and yield predictions with advanced data analytics.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3 class="feature-title">Market Connect</h3>
+                <p class="feature-desc">Direct access to buyers and real-time market prices for better returns on your harvest.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🌍</div>
+                <h3 class="feature-title">Sustainable Practices</h3>
+                <p class="feature-desc">Learn eco-friendly farming methods that increase productivity while protecting the environment.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🤖</div>
+                <h3 class="feature-title">IoT Integration</h3>
+                <p class="feature-desc">Connect your farm sensors and equipment for automated monitoring and control.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3 class="feature-title">Community Support</h3>
+                <p class="feature-desc">Connect with thousands of farmers, share best practices, and grow together.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Active Farmers</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">1M+</div>
+            <div class="stat-label">Acres Managed</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">40%</div>
+            <div class="stat-label">Yield Increase</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Expert Support</div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">Our Services</h2>
+        
+        <div class="services-grid">
+            <div class="service-box">
+                <div class="service-icon">📱</div>
+                <h3 class="service-title">Mobile App</h3>
+                <p class="service-desc">Full-featured mobile application for farm management on the go. Track everything in real-time.</p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">🎓</div>
+                <h3 class="service-title">Training Programs</h3>
+                <p class="service-desc">Expert-led courses on modern farming techniques, sustainability, and technology integration.</p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">🔍</div>
+                <h3 class="service-title">Soil Testing</h3>
+                <p class="service-desc">Comprehensive soil analysis and recommendations for nutrient optimization.</p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">🌾</div>
+                <h3 class="service-title">Crop Advisory</h3>
+                <p class="service-desc">Personalized crop recommendations based on your location, climate, and soil type.</p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">💧</div>
+                <h3 class="service-title">Irrigation Management</h3>
+                <p class="service-desc">Smart irrigation solutions that save water and increase crop yield.</p>
+            </div>
+
+            <div class="service-box">
+                <div class="service-icon">📈</div>
+                <h3 class="service-title">Business Analytics</h3>
+                <p class="service-desc">Track costs, profits, and ROI with detailed farm business analytics.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products" id="products">
+        <h2 class="section-title">Featured Products</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #7cb342 0%, #9ccc65 50%, #c5e1a5 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2720%27 cy=%2730%27 r=%275%27 fill=%22%23558b2f%22/><circle cx=%2750%27 cy=%2715%27 r=%278%27 fill=%22%23558b2f%22/><circle cx=%2780%27 cy=%2735%27 r=%276%27 fill=%22%23558b2f%22/><path d=%22M 20 30 L 20 70%22 stroke=%22%23558b2f%22/><path d=%22M 50 15 L 50 70%22 stroke=%22%23558b2f%22/><path d=%22M 80 35 L 80 70%22 stroke=%22%23558b2f%22/></svg>'); background-size: cover;">🌾</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Seeds & Crops</span>
+                        <h3 class="product-name">Premium Hybrid Seeds</h3>
+                        <p class="product-description">High-yield hybrid seeds specially bred for optimal growth and disease resistance.</p>
+                        <div class="product-features">
+                            <div class="product-feature">High germination rate</div>
+                            <div class="product-feature">Disease resistant</div>
+                            <div class="product-feature">Certified organic</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$45/kg</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #8d6e63 0%, #d7ccc8 50%, #bcaaa4 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2210%27 y=%2710%27 width=%2715%27 height=%2720%27 fill=%22%235d4037%22/><rect x=%2735%27 y=%2715%27 width=%2720%27 height=%2715%27 fill=%22%235d4037%22/><rect x=%2760%27 y=%2720%27 width=%2715%27 height=%2718%27 fill=%22%235d4037%22/></svg>'); background-size: cover;">🧪</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Fertilizers</span>
+                        <h3 class="product-name">Organic Compost Mix</h3>
+                        <p class="product-description">Rich in nutrients and microorganisms for healthy soil enrichment.</p>
+                        <div class="product-features">
+                            <div class="product-feature">100% organic</div>
+                            <div class="product-feature">Improves soil structure</div>
+                            <div class="product-feature">Eco-friendly</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$28/bag</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #0277bd 0%, #4fc3f7 50%, #b3e5fc 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2725%27 cy=%2730%27 r=%223%27 fill=%22%23005a87%22/><circle cx=%2750%27 cy=%2745%27 r=%223%27 fill=%22%23005a87%22/><circle cx=%2775%27 cy=%2735%27 r=%223%27 fill=%22%23005a87%22/><path d=%22M 25 30 L 50 45 L 75 35%22 stroke=%22%23005a87%22 stroke-width=%222%22 fill=%22none%22/></svg>'); background-size: cover;">💧</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Irrigation</span>
+                        <h3 class="product-name">Smart Drip System</h3>
+                        <p class="product-description">Automated irrigation system with IoT sensors for precise water management.</p>
+                        <div class="product-features">
+                            <div class="product-feature">Water efficient</div>
+                            <div class="product-feature">App controlled</div>
+                            <div class="product-feature">Easy installation</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$299</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #f57c00 0%, #ffb74d 50%, #ffe0b2 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><ellipse cx=%2730%27 cy=%2740%27 rx=%275%27 ry=%278%27 fill=%22%23e65100%22/><ellipse cx=%2760%27 cy=%2745%27 rx=%224%27 ry=%277%27 fill=%22%23e65100%22/></svg>'); background-size: cover;">🐝</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Pest Control</span>
+                        <h3 class="product-name">Bio Pesticide Spray</h3>
+                        <p class="product-description">Natural pest control solution safe for crops and environment.</p>
+                        <div class="product-features">
+                            <div class="product-feature">Non-toxic formula</div>
+                            <div class="product-feature">Biodegradable</div>
+                            <div class="product-feature">Quick action</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$35/liter</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #37474f 0%, #90a4ae 50%, #cfd8dc 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2720%27 y=%2720%27 width=%2760%27 height=%2760%27 fill=%22%23263238%27 rx=%225%27/><circle cx=%2750%27 cy=%2750%27 r=%2710%27 fill=%22%2300bcd4%27/></svg>'); background-size: cover;">🤖</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Farm Equipment</span>
+                        <h3 class="product-name">IoT Soil Sensor Kit</h3>
+                        <p class="product-description">Advanced sensors for real-time soil moisture and nutrient monitoring.</p>
+                        <div class="product-features">
+                            <div class="product-feature">Real-time data</div>
+                            <div class="product-feature">WiFi enabled</div>
+                            <div class="product-feature">Long battery life</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$149/set</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #1976d2 0%, #42a5f5 50%, #bbdefb 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2715%27 y=%2715%27 width=%2270%27 height=%2770%27 fill=%22%231565c0%27 rx=%225%27/><line x1=%2720%27 y1=%2730%27 x2=%2780%27 y2=%2730%27 stroke=%22%23fff%22 stroke-width=%222%27/><line x1=%2720%27 y1=%2740%27 x2=%2780%27 y2=%2740%27 stroke=%22%23fff%22 stroke-width=%222%27/><line x1=%2720%27 y1=%2750%27 x2=%2780%27 y2=%2750%27 stroke=%22%23fff%22 stroke-width=%222%27/></svg>'); background-size: cover;">📚</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Knowledge</span>
+                        <h3 class="product-name">Farming Guide Bundle</h3>
+                        <p class="product-description">Comprehensive digital guides covering modern farming techniques and best practices.</p>
+                        <div class="product-features">
+                            <div class="product-feature">12 detailed guides</div>
+                            <div class="product-feature">Video tutorials</div>
+                            <div class="product-feature">Lifetime access</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$99</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agriculture Equipment Section -->
+    <section class="products" id="equipment">
+        <h2 class="section-title">Agriculture Equipment & Machinery</h2>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #e53935 0%, #f44336 50%, #ef5350 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2710%27 y=%2735%27 width=%2780%27 height=%2730%27 fill=%22%23c62828%22 rx=%225%27/><circle cx=%2730%27 cy=%2770%27 r=%208%27 fill=%22%23000%22/><circle cx=%2770%27 cy=%2770%27 r=%2812%27 fill=%22%23000%22/></svg>'); background-size: cover;">🚜</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Farm Tractor</span>
+                        <h3 class="product-name">Multi-Purpose Tractor</h3>
+                        <p class="product-description">Powerful 50HP tractor suitable for plowing, tilling, and hauling operations.</p>
+                        <div class="product-features">
+                            <div class="product-feature">50 HP engine</div>
+                            <div class="product-feature">4WD capability</div>
+                            <div class="product-feature">5-year warranty</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$8,500</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #fbc02d 0%, #fdd835 50%, #ffeb3b 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M 20 40 L 50 15 L 80 40 L 80 75 L 20 75 Z%22 fill=%22%23f57f17%22/><circle cx=%2735%27 cy=%2765%27 r=%276%27 fill=%22%23000%22/><circle cx=%2765%27 cy=%2765%27 r=%2710%27 fill=%22%23000%22/></svg>'); background-size: cover;">🌾</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Harvester</span>
+                        <h3 class="product-name">Combine Harvester</h3>
+                        <p class="product-description">Automated harvesting system for grain and cereal crops with high efficiency.</p>
+                        <div class="product-features">
+                            <div class="product-feature">Self-propelled</div>
+                            <div class="product-feature">10 ton/hour capacity</div>
+                            <div class="product-feature">GPS equipped</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$25,000</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #558b2f 0%, #9ccc65 50%, #dcedc8 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2215%27 y=%2740%27 width=%2770%27 height=%2735%27 fill=%22%23558b2f%22 rx=%233%27/><line x1=%2220%27 y1=%2730%27 x2=%2280%27 y2=%2730%27 stroke=%22%23558b2f%22 stroke-width=%223%27/><circle cx=%2750%27 cy=%2725%27 r=%274%27 fill=%22%23558b2f%22/></svg>'); background-size: cover;">💨</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Sprayer</span>
+                        <h3 class="product-name">Boom Sprayer</h3>
+                        <p class="product-description">Wide-coverage boom sprayer for pesticides and fertilizers application.</p>
+                        <div class="product-features">
+                            <div class="product-feature">30m boom width</div>
+                            <div class="product-feature">600L tank capacity</div>
+                            <div class="product-feature">Adjustable nozzles</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$3,200</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #424242 0%, #757575 50%, #bdbdbd 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M 30 20 L 50 60 L 70 20 L 30 20%22 fill=%22%23212121%22/><path d=%22M 20 70 L 80 70 L 75 85 L 25 85 Z%22 fill=%22%23424242%22/></svg>'); background-size: cover;">⚙️</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Plowing Equipment</span>
+                        <h3 class="product-name">Heavy-Duty Plow</h3>
+                        <p class="product-description">Industrial-grade plow for deep soil preparation and cultivation.</p>
+                        <div class="product-features">
+                            <div class="product-feature">5-furrow design</div>
+                            <div class="product-feature">Depth adjustable</div>
+                            <div class="product-feature">Durable steel</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$2,100</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #1565c0 0%, #1976d2 50%, #90caf9 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2750%27 cy=%2730%27 r=%2720%27 fill=%22%23fbc02d%22/><rect x=%2720%27 y=%2760%27 width=%2760%27 height=%2720%27 fill=%22%231a237e%22/><circle cx=%2735%27 cy=%2770%27 r=%274%27 fill=%22%23fff%22/><circle cx=%2750%27 cy=%2770%27 r=%274%27 fill=%22%23fff%22/><circle cx=%2765%27 cy=%2770%27 r=%274%27 fill=%22%23fff%22/></svg>'); background-size: cover;">💧</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Pump Systems</span>
+                        <h3 class="product-name">Solar Water Pump</h3>
+                        <p class="product-description">Eco-friendly solar-powered pump for irrigation and water extraction.</p>
+                        <div class="product-features">
+                            <div class="product-feature">5KW solar panel</div>
+                            <div class="product-feature">3000L/hour flow</div>
+                            <div class="product-feature">20-year lifespan</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$4,800</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #d32f2f 0%, #e91e63 50%, #f48fb1 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2715%27 y=%2715%27 width=%2770%27 height=%2770%27 fill=%22%23b71c1c%22 rx=%235%27/><circle cx=%2735%27 cy=%2735%27 r=%275%27 fill=%22%23ffeb3b%22/><path d=%22M 50 20 L 55 25 L 50 30 L 45 25 Z%22 fill=%22%23ffeb3b%22/></svg>'); background-size: cover;">🔧</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Tool Kits</span>
+                        <h3 class="product-name">Farm Tool Set</h3>
+                        <p class="product-description">Complete set of essential hand tools for farm maintenance and repairs.</p>
+                        <div class="product-features">
+                            <div class="product-feature">25 tools included</div>
+                            <div class="product-feature">Stainless steel</div>
+                            <div class="product-feature">Carrying case</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$450</span>
+                        <button class="product-btn" onclick="alert('Added to cart!')">Add Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #1b5e20 0%, #4caf50 50%, #a5d6a7 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect x=%2220%27 y=%2740%27 width=%2760%27 height=%2730%27 fill=%22%231b5e20%22 rx=%225%27/><circle cx=%2732%27 cy=%2770%27 r=%277%27 fill=%22%23000%22/><circle cx=%2768%27 cy=%2770%27 r=%237%27 fill=%22%23000%22/></svg>'); background-size: cover;">🚛</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Transport</span>
+                        <h3 class="product-name">Farm Trailer</h3>
+                        <p class="product-description">Heavy-duty trailer for transporting produce and farm materials.</p>
+                        <div class="product-features">
+                            <div class="product-feature">5-ton capacity</div>
+                            <div class="product-feature">Hydraulic lift</div>
+                            <div class="product-feature">Steel construction</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$3,500</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #f44336 0%, #ff6f00 50%, #ffeb3b 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2750%27 cy=%2750%27 r=%2325%27 fill=%22%23d32f2f%22/><rect x=%2730%27 y=%2745%27 width=%2740%27 height=%2710%27 fill=%22%23ff6f00%22 rx=%223%27/></svg>'); background-size: cover;">📦</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Processing</span>
+                        <h3 class="product-name">Grain Thresher</h3>
+                        <p class="product-description">Mechanical grain thesher for separating grain from chaff.</p>
+                        <div class="product-features">
+                            <div class="product-feature">1200 RPM</div>
+                            <div class="product-feature">600kg/hour capacity</div>
+                            <div class="product-feature">Low noise</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$1,800</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image has-img" style="background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 50%, #c8e6c9 100%), url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><path d=%22M 20 25 L 25 20 L 30 30 M 35 25 L 40 20 L 45 30 M 50 25 L 55 20 L 60 30%22 stroke=%22%231b5e20%22 stroke-width=%222%27/><line x1=%2220%27 y1=%2730%27 x2=%2780%27 y2=%2740%27 stroke=%22%23888%22 stroke-width=%224%27/><circle cx=%2730%27 cy=%2770%27 r=%265%27 fill=%22%23000%22/><circle cx=%2770%27 cy=%2770%27 r=%266%27 fill=%22%23000%22/></svg>'); background-size: cover;">🌱</div>
+                <div class="product-content">
+                    <div>
+                        <span class="product-category">Seeding</span>
+                        <h3 class="product-name">Precision Seed Drill</h3>
+                        <p class="product-description">Advanced seed drill for accurate and uniform seed spacing.</p>
+                        <div class="product-features">
+                            <div class="product-feature">12-row design</div>
+                            <div class="product-feature">Variable rate</div>
+                            <div class="product-feature">GPS ready</div>
+                        </div>
+                    </div>
+                    <div class="product-footer">
+                        <span class="product-price">$4,500</span>
+                        <button class="product-btn" onclick="alert('Equipment inquiry sent!')">Enquire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farmers & Success Stories Section -->
+    <section class="farmers-section" id="farmers">
+        <h2 class="section-title">Meet Our Farmers 👨‍🌾</h2>
+        
+        <div class="farmers-grid">
+            <div class="farmer-card">
+                <div class="farmer-image" style="background: linear-gradient(135deg, #2e7d32 0%, #66bb6a 100%), url('https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=500&h=300&fit=crop');"></div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Raj Kumar</h3>
+                    <div class="farmer-location">📍 Punjab, India</div>
+                    <p class="farmer-story">"AgriVibe transformed my wheat farming. With smart insights, I increased my yield by 40% while reducing water usage. Best investment I made!"</p>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">150</div>
+                            <div class="stat-label">Acres Managed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">40%</div>
+                            <div class="stat-label">Yield Growth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="farmer-card">
+                <div class="farmer-image" style="background: linear-gradient(135deg, #558b2f 0%, #9ccc65 100%), url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=500&h=300&fit=crop');"></div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Maria Santos</h3>
+                    <div class="farmer-location">📍 São Paulo, Brazil</div>
+                    <p class="farmer-story">"From traditional farming to smart agriculture. The IoT sensors and real-time monitoring helped me save costs and grow more sustainably."</p>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">75</div>
+                            <div class="stat-label">Acres Farmed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">35%</div>
+                            <div class="stat-label">Cost Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="farmer-card">
+                <div class="farmer-image" style="background: linear-gradient(135deg, #1b5e20 0%, #4caf50 100%), url('https://images.unsplash.com/photo-1500382017468-7049fae79eef?w=500&h=300&fit=crop');"></div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">David Chen</h3>
+                    <div class="farmer-location">📍 California, USA</div>
+                    <p class="farmer-story">"Connected with buyers directly through the platform and got premium prices for my organic produce. Community support has been amazing!"</p>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">50</div>
+                            <div class="stat-label">Acres Planted</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">28%</div>
+                            <div class="stat-label">Price Premium</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="farmer-card">
+                <div class="farmer-image" style="background: linear-gradient(135deg, #3d5afe 0%, #5c6bc0 100%), url('https://images.unsplash.com/photo-1566728322684-a73c562f8a1c?w=500&h=300&fit=crop');"></div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Amina Hassan</h3>
+                    <div class="farmer-location">📍 Kenya, Africa</div>
+                    <p class="farmer-story">"Training programs gave me knowledge on modern farming. Pest control with bio pesticides improved my crop health significantly!"</p>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">30</div>
+                            <div class="stat-label">Acres Cultivated</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">50%</div>
+                            <div class="stat-label">Pest Reduction</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="farmer-card">
+                <div class="farmer-image" style="background: linear-gradient(135deg, #f57f17 0%, #ffb300 100%), url('https://images.unsplash.com/photo-1488459716781-6818f2af4d4d?w=500&h=300&fit=crop');"></div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Juan Mendez</h3>
+                    <div class="farmer-location">📍 Mexico</div>
+                    <p class="farmer-story">"Smart irrigation system reduced my water usage by 45%. The analytics helped me plan better rotations and improve soil health."</p>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">100</div>
+                            <div class="stat-label">Acres Managed</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">45%</div>
+                            <div class="stat-label">Water Saved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="farmer-card">
+                <div class="farmer-image" style="background: linear-gradient(135deg, #c62828 0%, #e53935 100%), url('https://images.unsplash.com/photo-1516454620052-1e7e43f8df86?w=500&h=300&fit=crop');"></div>
+                <div class="farmer-info">
+                    <h3 class="farmer-name">Sophie Dubois</h3>
+                    <div class="farmer-location">📍 France</div>
+                    <p class="farmer-story">"Organic farming with data-driven decisions. Market insights helped me sell my wine grapes at perfect maturity. Community connections are invaluable!"</p>
+                    <div class="farmer-stats">
+                        <div class="stat">
+                            <div class="stat-value">45</div>
+                            <div class="stat-label">Vineyard Acres</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">32%</div>
+                            <div class="stat-label">Profit Growth</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title">Agriculture Photo Gallery 📸</h2>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Crop Field</strong> - Golden wheat ready for harvest</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Farmer Working</strong> - Traditional farming methods</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1500382017468-7049fae79eef?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Harvesting</strong> - Fresh produce collection</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1566728322684-a73c562f8a1c?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Irrigation</strong> - Modern water management</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1488459716781-6818f2af4d4d?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Farm Equipment</strong> - Advanced machinery</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1516454620052-1e7e43f8df86?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Organic Farming</strong> - Sustainable practices</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Vegetable Garden</strong> - Fresh vegetables</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1574165575829-a06bd24b104b?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Sunrise Farming</strong> - Daily farm operations</div>
+            </div>
+            
+            <div class="gallery-item" style="background: url('https://images.unsplash.com/photo-1500382017468-7049fae79eef?w=500&h=400&fit=crop'); background-size: cover; background-position: center;">
+                <div class="gallery-label"><strong>Fresh Produce</strong> - Quality harvest</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="cta">
+        <h2 class="cta-title">Join the Agricultural Revolution</h2>
+        <p class="cta-description">Transform your farm into a smart, sustainable, and profitable operation. Thousands of farmers are already growing smarter with AgriVibe.</p>
+        <button class="btn btn-primary" onclick="alert('Welcome! Sign up to get started with AgriVibe.')">Get Started Today 🌱</button>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="social-links">
+                <a href="#" class="social-icon">📘</a>
+                <a href="#" class="social-icon">🐦</a>
+                <a href="#" class="social-icon">📷</a>
+                <a href="#" class="social-icon">💼</a>
+            </div>
+            <p>&copy; 2026 AgriVibe - Transforming Agriculture. All rights reserved.</p>
+            <p style="margin-top: 15px; opacity: 0.6;">🌍 Powered by sustainable innovation | 🚀 Built for modern farmers</p>
+        </div>
+    </footer>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = Math.random() * 200 + 100 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDuration = (Math.random() * 10 + 20) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        createParticles();
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
